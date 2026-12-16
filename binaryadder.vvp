@@ -1,0 +1,59 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000233bd76ae20 .scope module, "tb_binaryadder" "tb_binaryadder" 2 10;
+ .timescale 0 0;
+v00000233bd782900_0 .var/s "a", 7 0;
+v00000233bd7829a0_0 .var/s "b", 7 0;
+v00000233bd782a40_0 .net/s "res", 8 0, L_00000233bd7b3ee0;  1 drivers
+S_00000233bd76afb0 .scope module, "dut" "binaryadder_2C" 2 15, 2 1 0, S_00000233bd76ae20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "a";
+    .port_info 1 /INPUT 8 "b";
+    .port_info 2 /OUTPUT 9 "res";
+v00000233bd782ef0_0 .net *"_ivl_1", 0 0, L_00000233bd782ae0;  1 drivers
+v00000233bd76b140_0 .net *"_ivl_2", 8 0, L_00000233bd7b3d00;  1 drivers
+v00000233bd76bdf0_0 .net *"_ivl_5", 0 0, L_00000233bd7b3da0;  1 drivers
+v00000233bd76be90_0 .net *"_ivl_6", 8 0, L_00000233bd7b3e40;  1 drivers
+v00000233bd782720_0 .net/s "a", 7 0, v00000233bd782900_0;  1 drivers
+v00000233bd7827c0_0 .net/s "b", 7 0, v00000233bd7829a0_0;  1 drivers
+v00000233bd782860_0 .net/s "res", 8 0, L_00000233bd7b3ee0;  alias, 1 drivers
+L_00000233bd782ae0 .part v00000233bd782900_0, 7, 1;
+L_00000233bd7b3d00 .concat [ 8 1 0 0], v00000233bd782900_0, L_00000233bd782ae0;
+L_00000233bd7b3da0 .part v00000233bd7829a0_0, 7, 1;
+L_00000233bd7b3e40 .concat [ 8 1 0 0], v00000233bd7829a0_0, L_00000233bd7b3da0;
+L_00000233bd7b3ee0 .arith/sum 9, L_00000233bd7b3d00, L_00000233bd7b3e40;
+    .scope S_00000233bd76ae20;
+T_0 ;
+    %pushi/vec4 45, 0, 8;
+    %store/vec4 v00000233bd782900_0, 0, 8;
+    %pushi/vec4 236, 0, 8;
+    %store/vec4 v00000233bd7829a0_0, 0, 8;
+    %delay 1, 0;
+    %vpi_call 2 23 "$display", "%0d + (%0d) = %0d (hex 9'h%03h)", v00000233bd782900_0, v00000233bd7829a0_0, v00000233bd782a40_0, v00000233bd782a40_0 {0 0 0};
+    %pushi/vec4 236, 0, 8;
+    %store/vec4 v00000233bd782900_0, 0, 8;
+    %pushi/vec4 211, 0, 8;
+    %store/vec4 v00000233bd7829a0_0, 0, 8;
+    %delay 1, 0;
+    %vpi_call 2 26 "$display", "%0d + (%0d) = %0d (hex 9'h%03h)", v00000233bd782900_0, v00000233bd7829a0_0, v00000233bd782a40_0, v00000233bd782a40_0 {0 0 0};
+    %pushi/vec4 100, 0, 8;
+    %store/vec4 v00000233bd782900_0, 0, 8;
+    %pushi/vec4 50, 0, 8;
+    %store/vec4 v00000233bd7829a0_0, 0, 8;
+    %delay 1, 0;
+    %vpi_call 2 29 "$display", "%0d + (%0d) = %0d (hex 9'h%03h)", v00000233bd782900_0, v00000233bd7829a0_0, v00000233bd782a40_0, v00000233bd782a40_0 {0 0 0};
+    %vpi_call 2 31 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "binaryadder_2C.v";
